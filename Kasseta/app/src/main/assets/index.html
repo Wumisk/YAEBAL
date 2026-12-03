@@ -1,0 +1,101 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Кассета</title>
+<style>
+@font-face{font-family:F;src:url(r.ttf)}@font-face{font-family:F;src:url(b.ttf);font-weight:800}
+:root{--bg:#121212;--hi:#282828;--card:#ffffff12;--ink:#fff;--dim:#b3b3b3;--green:#1ed760;--line:#ffffff1a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.3 F,sans-serif;display:flex;flex-direction:column;user-select:none}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer;text-align:left}button:active{opacity:.6}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+svg{width:24px;height:24px;fill:currentColor;display:block}
+main{flex:1;overflow-y:auto;padding-bottom:12px}
+h1{font-size:26px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.note{color:var(--dim);font-size:13px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 8px 8px 16px}
+.icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%}
+.sec{font-size:20px;font-weight:800;padding:18px 16px 4px}
+.pill{background:var(--ink);color:#000;font-weight:800;padding:11px 22px;border-radius:99px;white-space:nowrap;text-align:center}
+.pill.g{background:var(--green)}
+/* covers */
+.cv{display:grid;place-items:center;flex:none;color:#ffffffb3;background:linear-gradient(135deg,hsl(var(--h),55%,44%),hsl(var(--h2),55%,26%))}
+.cv.s{width:48px;height:48px;border-radius:4px}.cv.m{width:56px;height:56px;border-radius:4px}.cv.xl{width:180px;height:180px;border-radius:6px;box-shadow:0 8px 28px #0008}
+.cv.s svg{width:22px;height:22px}.cv.m svg{width:26px;height:26px}.cv.xl svg{width:64px;height:64px}
+/* tiles on home */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 16px}
+.tile{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:4px;overflow:hidden;font-weight:800;font-size:14px;min-width:0}
+.tile b{padding-right:8px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* action row */
+.act{display:flex;align-items:center;gap:2px;padding:8px 8px 4px 12px;color:var(--dim)}
+.act .sp{flex:1}.act .shufb{color:var(--green)}.act .shufb svg{width:30px;height:30px}
+.go{width:56px;height:56px;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center;margin-left:6px}
+.go svg{width:30px;height:30px}
+/* rows */
+.row{display:flex;align-items:center;padding-left:16px}
+.row .t{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:6px 0}
+.tx{min-width:0;flex:1}
+.tx b,.tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx b{font-weight:400}.tx small{color:var(--dim);font-size:13px}
+.row.on .tx b{color:var(--green);font-weight:800}
+.more{color:var(--dim)}
+.empty{padding:56px 24px;text-align:center;color:var(--dim)}.empty h2{color:var(--ink);font-size:22px;margin-bottom:8px}.empty .pill{margin-top:20px;display:inline-block}
+/* playlist header */
+.phead{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 16px 16px;text-align:center;background:linear-gradient(180deg,hsl(var(--h),45%,28%),var(--bg))}
+.phead .back{align-self:flex-start;margin-left:-8px}.phead .cv{margin:6px 0 10px}
+/* search */
+.find{margin:6px 16px 8px;background:var(--ink);color:#000;border-radius:6px;display:flex;align-items:center;padding-left:12px}
+.find input{flex:1;min-width:0;padding:12px 12px 12px 8px;color:#000;font-weight:800}
+.find:focus-within{outline:2px solid var(--green)}.find input:focus-visible{outline:0}
+.find input::placeholder{color:#555;font-weight:400}
+/* mini player */
+.mini{position:relative;display:flex;align-items:center;gap:4px;margin:0 8px 6px;padding:6px 4px 8px 6px;border-radius:8px;overflow:hidden;background:hsl(var(--h),30%,22%)}
+.mini .t{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.mini #mbar{position:absolute;left:8px;right:8px;bottom:3px;height:2px;border-radius:2px;background:#ffffff40}
+.mini #mbar i{display:block;height:100%;width:var(--p,0%);background:#fff;border-radius:2px}
+/* nav */
+nav{display:flex;padding:6px 0 8px;background:linear-gradient(180deg,#000a,#000)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--dim);text-align:center}
+nav button[aria-selected=true]{color:var(--ink);font-weight:800}
+/* full player */
+#full{position:fixed;inset:0;display:flex;flex-direction:column;padding:8px 24px 24px;overflow-y:auto;background:linear-gradient(180deg,hsl(var(--h),45%,32%) 0,var(--bg) 75%)}
+#full[hidden],.mini[hidden],#veil[hidden]{display:none}
+.ptop{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;margin:0 -12px}
+.pmid{flex:1;display:grid;place-items:center;padding:12px 0;min-height:0}
+.art{width:min(100%,44vh);aspect-ratio:1;border-radius:8px;box-shadow:0 14px 40px #0009}.art svg{width:30%;height:30%}
+.ptitle{display:flex;align-items:center;gap:12px}.ptitle>div{flex:1;min-width:0}
+#ft{font-size:22px;font-weight:800;overflow-wrap:anywhere}#fa{color:var(--dim);min-height:20px}
+#padd{border:2px solid var(--ink);width:34px;height:34px}#padd svg{width:20px;height:20px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin-top:8px;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#fff var(--p,0%),#ffffff4d var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;margin-top:-4.5px}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:-2px}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.controls .icon{width:52px;height:52px;color:var(--ink)}.controls svg{width:30px;height:30px}
+.controls .on{color:var(--green)}
+.controls .big{width:68px;height:68px;background:var(--ink);color:#000}.controls .big svg{width:36px;height:36px}
+/* sheet + toast */
+#veil{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end}
+#sheet{width:100%;max-height:75vh;overflow-y:auto;background:var(--hi);padding:20px 20px 12px;border-radius:12px 12px 0 0}
+#sheet h2{font-size:18px;margin-bottom:8px;overflow-wrap:anywhere}
+#sheet .opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0}
+#sheet .danger{color:#ff6b6b}#sheet input[type=text]{background:#3e3e3e;border-radius:4px;padding:12px;width:100%;margin:6px 0 14px}
+#sheet input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none}
+#toast{position:fixed;left:16px;right:16px;bottom:130px;background:var(--ink);color:#000;font-weight:800;padding:12px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+</style>
+<main id="main"></main>
+<div class="mini" id="mini" hidden><button class="t" id="mt"></button><button class="icon" id="mp" aria-label="Играть или пауза"></button><button class="icon" id="mn" aria-label="Следующий трек"></button><div id="mbar"><i></i></div></div>
+<nav id="nav"></nav>
+<section id="full" hidden aria-label="Плеер">
+ <div class="ptop"><button class="icon" id="close" aria-label="Свернуть"></button><span>Сейчас играет</span><span class="icon"></span></div>
+ <div class="pmid"><div class="cv art" id="art"></div></div>
+ <div class="ptitle"><div><div id="ft"></div><div id="fa"></div></div><button class="icon" id="padd" aria-label="Добавить в плейлист"></button></div>
+ <input type="range" id="seek" min="0" max="1" value="0" aria-label="Перемотка">
+ <div class="times"><span id="now"></span><span id="len"></span></div>
+ <div class="controls"><button class="icon" id="shuf" aria-label="Вперемешку"></button><button class="icon" id="prev" aria-label="Предыдущий"></button><button class="icon big" id="pp" aria-label="Играть или пауза"></button><button class="icon" id="next" aria-label="Следующий"></button><button class="icon" id="rep" aria-label="Повтор"></button></div>
+</section>
+<div id="veil" hidden><div id="sheet" role="dialog"></div></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
